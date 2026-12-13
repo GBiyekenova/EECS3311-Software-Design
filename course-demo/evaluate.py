@@ -1,13 +1,21 @@
 """Evaluate one Kuma Case using one persistent Java Agent session."""
 
 import json
+import logging
 import os
+import time
+from contextlib import contextmanager
 from pathlib import Path
 
 from kuma import create_run, to_json
+from kuma.errors import KumaError
 from kuma.otlp import OtlpTraceReceiver
+from kuma.requests import list_requests
 
 from java_session import JavaSession
+
+
+LOGGER = logging.getLogger(__name__)
 
 
 def check_trace(item):
@@ -43,25 +51,58 @@ def check_trace(item):
 
 
 
+@contextmanager
+def stage(name, *args):
+    """Log progress and identify the failed stage without logging payloads."""
+    LOGGER.info(name, *args)
+    try:
+        yield
+    except Exception:
+        LOGGER.error("Failed during: " + name, *args)
+        raise
+
+
+def log_kuma_failure(error, started_at):
+    LOGGER.error(
+        "KUMA error type=%s code=%s retryable=%s request_id=%s support_code=%s",
+        type(error).__name__, error.code, error.retryable, error.request_id, error.support_code,
+    )
+    try:
+        records = list_requests(repo_path="/workspace", storage_path="/results")
+    except (KumaError, OSError) as ledger_error:
+        LOGGER.warning("Could not read KUMA request metadata (%s).", type(ledger_error).__name__)
+        return
+
+    for record in records:
+        if record.updated_at >= started_at:
+            LOGGER.error(
+                "KUMA request type=%s status=%s client_request_id=%s operation_id=%s",
+                record.request_type, record.status, record.client_request_id, record.operation_id,
+            )
+
+
 def main():
     """Generate and judge one Case; keep the Java session alive across Inputs."""
     max_steps = int(os.environ.get("KUMA_MAX_STEPS", "3"))
     if not 1 <= max_steps <= 10:
         raise ValueError("KUMA_MAX_STEPS must be between 1 and 10")
     results = Path("/results")
+    LOGGER.info("Starting local OTLP receiver")
     with OtlpTraceReceiver() as receiver:
-        run = create_run(
-            repo_path="/workspace",
-            storage_path=results,
-            agent_profile_path="/workspace/requirement.md",
-            max_steps=max_steps,
-            track_files=True,
-            upload_diff=False,
-            save_local=True,
-            trace_evidence=receiver.capture,
-        )
+        with stage("Initializing hosted KUMA run and generating case (max_steps=%d)", max_steps):
+            run = create_run(
+                repo_path="/workspace",
+                storage_path=results,
+                agent_profile_path="/workspace/requirement.md",
+                max_steps=max_steps,
+                track_files=True,
+                upload_diff=False,
+                save_local=True,
+                trace_evidence=receiver.capture,
+            )
         try:
-            run.save_case(run.run_id + "-case.json")
+            with stage("Saving generated case for run %s", run.run_id):
+                run.save_case(run.run_id + "-case.json")
             group = run.executed_strategy_group
             if group:
                 print(
@@ -69,14 +110,24 @@ def main():
                     group["strategy_group_id"],
                     group["strategy_group_version"],
                 )
+            LOGGER.info("Starting Java evaluation session")
             with JavaSession() as agent:
-                while (case_input := run.get_input(full=True)) is not None:
-                    with receiver.step() as settings:
-                        output = agent.ask(case_input.payload, settings)
-                    run.submit(output)
-            report = to_json(run.report)
-            path = results / (report["run_id"] + ".json")
-            path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+                step = 1
+                while True:
+                    with stage("Getting input %d", step):
+                        case_input = run.get_input(full=True)
+                    if case_input is None:
+                        break
+                    with stage("Running Java for input %d", step):
+                        with receiver.step() as settings:
+                            output = agent.ask(case_input.payload, settings)
+                    with stage("Submitting input %d (final submission invokes hosted Judge)", step):
+                        run.submit(output)
+                    step += 1
+            with stage("Saving Judge report for run %s", run.run_id):
+                report = to_json(run.report)
+                path = results / (report["run_id"] + ".json")
+                path.write_text(json.dumps(report, indent=2), encoding="utf-8")
             print("Report:", path.name)
             for item in run.history:
                 check_trace(item)
@@ -91,4 +142,11 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    logging.basicConfig(format="%(asctime)s %(levelname)s %(message)s")
+    LOGGER.setLevel(logging.INFO)
+    started_at = time.time()
+    try:
+        main()
+    except KumaError as error:
+        log_kuma_failure(error, started_at)
+        raise

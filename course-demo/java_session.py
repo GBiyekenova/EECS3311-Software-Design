@@ -47,8 +47,12 @@ class JavaSession:
             line = self.lines.get(timeout=120)
         except (BrokenPipeError, OSError, queue.Empty):
             raise RuntimeError("Java session stopped or exceeded 120 seconds") from None
+        if line is None:
+            raise RuntimeError(
+                "Java closed stdout or produced an incomplete response. Check the Java stderr above."
+            )
         try:
-            message = json.loads(line) if line else None
+            message = json.loads(line)
         except ValueError:
             raise RuntimeError("Java must return one JSON object per line") from None
         if not isinstance(message, dict) or message.get("id") != request["id"]:

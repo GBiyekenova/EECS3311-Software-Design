@@ -41,7 +41,7 @@ public class Main {
     }
 
     /** Sample data so every feature can be tried straight away. */
-    static void seed(FinAssistFacade f) {
+    public static void seed(FinAssistFacade f) {
         LocalDate today = LocalDate.now();
         f.logIncome(new Income(3000, today.withDayOfMonth(1), "Salary", "Employer", "Salary"));
         double[] food = {12, 15, 11, 14, 13};
