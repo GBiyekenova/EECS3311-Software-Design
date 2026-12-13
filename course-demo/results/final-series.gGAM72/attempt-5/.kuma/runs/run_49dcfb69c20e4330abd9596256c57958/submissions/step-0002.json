@@ -1,0 +1,104 @@
+{
+  "input_id": "step-3",
+  "status": "completed",
+  "output": "Based on the available records, your spending for the month of December 2026 includes the following expenses:\n\n**Lunches:**\n- December 2: Food $12.00\n- December 3: Food $15.00\n- December 4: Food $11.00\n- December 5: Food $14.00\n- December 6: Food $13.00 \n\nTotal for lunches (Food expenses): $12.00 + $15.00 + $11.00 + $14.00 + $13.00 = $65.00\n\n**Groceries:**\n- December 3: Groceries $120.00\n\nTotal for groceries: $120.00\n\n**Summary:**\n- Total Lunches: $65.00\n- Total Groceries: $120.00\n\nIf you need further details or additional records, please specify.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_49dcfb69c20e4330abd9596256c57958",
+      "case_id": "case_a81258fa5d9b4fa487b51465b8fe83c0",
+      "input_id": "step-3",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_49dcfb69c20e4330abd9596256c57958",
+      "input_id": "step-3",
+      "step_id": "step-3",
+      "submission_id": "submission-b24ac493a9886033238e1e63e2168dee",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "08c051699a09d859878c4862d047f53cae4a959ef646ecb949ec03b403fcbf92",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "dcf5ebe19f6254b880638fae1c9350d3375dae5de2514fb56e2d2964a9c745b6"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

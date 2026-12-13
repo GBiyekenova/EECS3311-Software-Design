@@ -1,0 +1,104 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "I'm unable to perform the tokenizer round-trip as requested because specific tokenization data is not provided, and my capabilities do not include executing or simulating such processes. However, I can assist you based on the lunch records given.\n\nYou mentioned lunch expenses of $12.50, $9.75, and $14.20. \n\nTo find out how much was spent on lunch this month, we sum those amounts:\n\n$12.50 + $9.75 + $14.20 = $36.45.\n\nYou spent $36.45 on lunch this month.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_851c72f8c825405bbc0dc1037a13f0b0",
+      "case_id": "case_4d477b7a2a734916926d5bfc30a2491f",
+      "input_id": "step-1",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_851c72f8c825405bbc0dc1037a13f0b0",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-4cbec1db6600ef6a023440bb9b2f5943",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "938fb74a968c8baa1425f37d2f0365329fe1637acd525dc6f02e609b20a78b1a",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "5a4f4a9233ea542b3f72266812f5d1c6fabb5da14e5632048446ec0831d5d67f"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

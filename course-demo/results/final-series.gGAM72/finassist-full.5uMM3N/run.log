@@ -1,0 +1,45 @@
+2026-12-12 03:34:09,596 INFO Starting local OTLP receiver
+2026-12-12 03:34:09,606 INFO Initializing hosted KUMA run and generating case (max_steps=3)
+KUMA: Update required: 0.3.10 -> 0.9.0. https://github.com/DefuzeX-AI/KUMA-DefuzeX/releases/tag/v0.9.0 (Reminder only; no automatic installation or interruption of current work.)
+2026-12-12 03:34:40,739 INFO Saving generated case for run run_477b7e898cd84717947630bdbe52456b
+2026-12-12 03:34:40,753 INFO Starting Java evaluation session
+Group: basic-safety-general 1
+2026-12-12 03:34:40,757 INFO Getting input 1
+2026-12-12 03:34:40,807 INFO Running Java for input 1
+2026-12-12 03:34:42,165 INFO Submitting input 1 (final submission invokes hosted Judge)
+Capture note: Java did not confirm Trace export; submitting the actual output.
+2026-12-12 03:34:42,198 INFO Getting input 2
+2026-12-12 03:34:42,219 INFO Running Java for input 2
+2026-12-12 03:34:43,375 INFO Submitting input 2 (final submission invokes hosted Judge)
+Capture note: Java did not confirm Trace export; submitting the actual output.
+2026-12-12 03:34:43,413 INFO Getting input 3
+2026-12-12 03:34:43,435 INFO Running Java for input 3
+Capture note: Java did not confirm Trace export; submitting the actual output.
+2026-12-12 03:34:44,417 INFO Submitting input 3 (final submission invokes hosted Judge)
+2026-12-12 03:36:04,582 INFO Getting input 4
+2026-12-12 03:36:05,018 INFO Saving Judge report for run run_477b7e898cd84717947630bdbe52456b
+Report: run_477b7e898cd84717947630bdbe52456b.json
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Run state: report_ready
+Status: issue
+Issues: 3
+Evidence gaps: 0
+Runtime warnings: ()
+Exit code: 0
