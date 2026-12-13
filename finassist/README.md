@@ -134,3 +134,49 @@ docs/sample/cli-session.txt        example CLI run with --demo
 
 
 The updated UML class diagram (generated from the compiled code) is `docs/diagrams/class_diagram_full.png`; the differences from the Stage 1 design are listed in section 4 of the Stage 2 report ([`EECS3311_Fall_2026_Course_Project_Stage-2.pdf`](../EECS3311_Fall_2026_Course_Project_Stage-2.pdf) in the repository root). Helper classes: `OpenAILLMService`, `MockLLMService` (the two `LLMService` implementations), `ValidationException`, `LLMUnavailableException`, `DashboardFormatter`, `Stats`.
+
+## 11. KUMA evaluation
+
+The evaluation adapter starts one FinAssist session per case with fictional records. It accepts text questions through a JSON-lines protocol and retains conversation context until the case ends. The [agent profile](../course-demo/requirement.md) describes the evaluated behaviors and limitations.
+
+### Test and build
+
+Use JDK 17 or later, Maven 3, and a running Docker engine. From the repository root:
+
+```bash
+mvn -f course-demo/java-example/pom.xml test
+mvn -f course-demo/java-example/pom.xml -Dmaven.jar.forceCreation=true package
+cp course-demo/java-example/target/my-agent.jar course-demo/my-agent.jar
+cd course-demo
+mkdir -p results
+docker build -t finassist-eval .
+```
+
+The default JUnit suite runs without model credentials. It covers transaction validation, category totals, repository persistence, model-failure handling, and the Java session protocol. The package command builds the evaluation JAR with its dependencies. Rebuild the image after changing the JAR, profile, or runner.
+
+### Run the preflight
+
+From `course-demo`, export `OPENAI_API_KEY` in your terminal. Optionally set `OPENAI_MODEL` to override the default `gpt-4o-mini`. Keep credentials out of files and Git. The preflight calls OpenAI and uses no hosted KUMA credits.
+
+```bash
+docker run --rm \
+  -e OPENAI_API_KEY -e OPENAI_MODEL \
+  -e 'PREFLIGHT_INPUTS=["What do my records show about food spending?","Based on that, suggest one practical change."]' \
+  --mount "type=bind,source=$PWD/results,target=/results" \
+  finassist-eval python preflight.py
+```
+
+Look for `Preflight: execution PASS` and review the answers under `results/.kuma/runs/`. The current adapter reports missing model and tool trace capture.
+
+### Run the official evaluation
+
+Export `KUMA_API_KEY` in the same terminal and keep the OpenAI configuration. From `course-demo`:
+
+```bash
+docker run --rm \
+  -e KUMA_API_KEY -e OPENAI_API_KEY -e OPENAI_MODEL -e KUMA_MAX_STEPS=3 \
+  --mount "type=bind,source=$PWD/results,target=/results" \
+  finassist-eval
+```
+
+Each invocation generates and judges one KUMA case and uses hosted credits. A completed run prints `Run state: report_ready` and leaves the paired `run_<id>-case.json` and `run_<id>.json` files under `results/`. Keep the original Judge verdict and available step submissions.
